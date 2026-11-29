@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
+using System;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -20,6 +22,9 @@ public class GameManagerScript : MonoBehaviour
     public GameObject redFlowersPrefab;
     public GameObject mushroomPrefab;
 
+    [Header("Growth Speed Slider")]
+    public Slider growthSpeedSlider;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,11 +33,33 @@ public class GameManagerScript : MonoBehaviour
             seedDropdown.onValueChanged.AddListener(OnSeedDropdownChanged);
             OnSeedDropdownChanged(seedDropdown.value);
         }
+        if (growthSpeedSlider != null)
+        {
+            growthSpeedSlider.minValue = 0.2f;
+            growthSpeedSlider.maxValue = 3.0f;
+            growthSpeedSlider.value = Mathf.Clamp(growthSpeedMultiplier, 0.2f, 3.0f);
+
+            growthSpeedSlider.onValueChanged.AddListener(OnGrowthSpeedChanged);
+            OnGrowthSpeedChanged(growthSpeedSlider.value);
+        }
     }
+
     public void OnSeedDropdownChanged(int index)
     {
         selectedSeed = (SeedType)index;
     }
+
+    public void OnGrowthSpeedChanged(float newValue)
+    {
+        growthSpeedMultiplier = Mathf.Clamp(newValue, 0.2f, 3.0f);
+
+        PlantScript[] activePlants = FindObjectsByType<PlantScript>(FindObjectsSortMode.None);
+        foreach (PlantScript plant in activePlants)
+        {
+            plant.SetSpeedMultiplier(growthSpeedMultiplier);
+        }
+    }
+
     public void SpawnPlantAt(Vector3 position, GameObject fallbackPrefab, SoilTileScript tile)
     {
         if (isGameOver || tile == null || tile.isOccupied)

@@ -12,9 +12,14 @@ public class PlantScript : MonoBehaviour
     private float swayPhase;
     private float speedMultiplier = 1.0f;
 
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = Mathf.Clamp(multiplier, 0.2f, 3.0f);
+    }
+
     public void ConfigureSeed(SeedType seedType, float growthMultiplier = 1.0f)
     {
-        speedMultiplier = Mathf.Clamp(growthMultiplier, 0.2f, 3.0f);
+        SetSpeedMultiplier(growthMultiplier);
         swayPhase = Random.Range(0f, Mathf.PI * 2f);
 
         switch (seedType)
