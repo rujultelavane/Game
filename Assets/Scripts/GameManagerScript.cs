@@ -51,6 +51,32 @@ public class GameManagerScript : MonoBehaviour
         remainingTime = shiftDuration;
         UpdateTimerUI();
     }
+    public void TrimOvergrownPlants()
+    {
+        if (isGameOver) return;
+
+        List<PlantScript> overgrownPlants = new List<PlantScript>();
+        PlantScript[] allPlants = FindObjectsByType<PlantScript>(FindObjectsSortMode.None);
+
+        foreach (PlantScript plant in allPlants)
+        {
+            if (plant != null && plant.transform.localScale.y >= plant.maxHeight)
+            {
+                overgrownPlants.Add(plant);
+            }
+        }
+
+        foreach (PlantScript plant in overgrownPlants)
+        {
+            if (plant.assignedTile != null)
+            {
+                plant.assignedTile.isOccupied = false;
+            }
+            Destroy(plant.gameObject);
+        }
+
+        previousCount = -1;
+    }
 
     private void UpdateTimerUI()
     {
@@ -140,7 +166,7 @@ public class GameManagerScript : MonoBehaviour
 
             if (statusText != null)
             {
-                statusText.text = "SHIFT COMPLETE! Time is up!";
+                timerText.text = "SHIFT COMPLETE! Time is up!";
             }
             return;
         }

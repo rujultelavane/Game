@@ -182,10 +182,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 092ff46b2256d449c84c5d1e76ccf2ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantScript
-  growthSpeed: 0.2
+  growthSpeed: 0.35
   maxHeight: 2
-  swaySpeed: 0
-  swayAngle: 0
+  swaySpeed: 2
+  swayAngle: 4
   assignedTile: {fileID: 0}
 --- !u!1 &5440194995934546347
 GameObject:

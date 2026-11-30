@@ -140,6 +140,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3899520030807063256}
   - component: {fileID: 4496930816834818447}
+  - component: {fileID: 910793229800989028}
+  - component: {fileID: 3199000241393557881}
   m_Layer: 0
   m_Name: BlueFlowers
   m_TagString: Untagged
@@ -187,6 +189,44 @@ LODGroup:
     renderers:
     - renderer: {fileID: 5102048460776030939}
   m_Enabled: 1
+--- !u!114 &910793229800989028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3899520030806763256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 092ff46b2256d449c84c5d1e76ccf2ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantScript
+  growthSpeed: 0.58
+  maxHeight: 1.7
+  swaySpeed: 3.2
+  swayAngle: 7
+  assignedTile: {fileID: 0}
+--- !u!65 &3199000241393557881
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3899520030806763256}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7237717045736339869
 GameObject:
   m_ObjectHideFlags: 0
