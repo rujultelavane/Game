@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using System;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -24,6 +25,7 @@ public class GameManagerScript : MonoBehaviour
 
     [Header("Growth Speed Slider")]
     public Slider growthSpeedSlider;
+    public TextMeshProUGUI growthSpeedValueText;
 
     [Header("Shift Timer")]
     public float shiftDuration = 60f;
@@ -33,6 +35,10 @@ public class GameManagerScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (growthSpeedSlider != null)
+        {
+            UpdateGrowthSpeedLabel(growthSpeedSlider.value);
+        }
         if (seedDropdown != null)
         {
             seedDropdown.onValueChanged.AddListener(OnSeedDropdownChanged);
@@ -94,12 +100,23 @@ public class GameManagerScript : MonoBehaviour
 
     public void OnGrowthSpeedChanged(float newValue)
     {
-        growthSpeedMultiplier = Mathf.Clamp(newValue, 0.2f, 3.0f);
+        float clampedSpeed = Mathf.Clamp(newValue, 0.2f, 3.0f);
+        UpdateGrowthSpeedLabel(clampedSpeed);
 
         PlantScript[] activePlants = FindObjectsByType<PlantScript>(FindObjectsSortMode.None);
         foreach (PlantScript plant in activePlants)
         {
-            plant.SetSpeedMultiplier(growthSpeedMultiplier);
+            if (plant != null)
+            {
+                plant.SetSpeedMultiplier(clampedSpeed);
+            }
+        }
+    }
+    private void UpdateGrowthSpeedLabel(float speedValue)
+    {
+        if (growthSpeedValueText != null)
+        {
+            growthSpeedValueText.text = "Growth Speed: "+speedValue.ToString("0.0") + "x";
         }
     }
 
