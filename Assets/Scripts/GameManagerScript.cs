@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
-using System;
+using System.Collections.Generic;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -25,6 +25,11 @@ public class GameManagerScript : MonoBehaviour
     [Header("Growth Speed Slider")]
     public Slider growthSpeedSlider;
 
+    [Header("Shift Timer")]
+    public float shiftDuration = 60f;
+    private float remainingTime;
+    public TextMeshProUGUI timerText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,6 +46,18 @@ public class GameManagerScript : MonoBehaviour
 
             growthSpeedSlider.onValueChanged.AddListener(OnGrowthSpeedChanged);
             OnGrowthSpeedChanged(growthSpeedSlider.value);
+        }
+
+        remainingTime = shiftDuration;
+        UpdateTimerUI();
+    }
+
+    private void UpdateTimerUI()
+    {
+        if (timerText != null)
+        {
+            int secondsLeft = Mathf.CeilToInt(remainingTime);
+            timerText.text = "Shift Time: " + secondsLeft + "s";
         }
     }
 
@@ -112,6 +129,23 @@ public class GameManagerScript : MonoBehaviour
     void Update()
     {
         if (isGameOver) return; //stop running Update() if the game is over
+
+        remainingTime -= Time.deltaTime; //count down
+        if (remainingTime <= 0f) //check if time ran out
+        {
+            remainingTime = 0f;
+            UpdateTimerUI();
+            isGameOver = true;
+            Debug.Log("SHIFT COMPLETE: Time is up!");
+
+            if (statusText != null)
+            {
+                statusText.text = "SHIFT COMPLETE! Time is up!";
+            }
+            return;
+        }
+
+        UpdateTimerUI();
 
         //get all plants currently in scene
         PlantScript[] allPlants = FindObjectsByType<PlantScript>(FindObjectsSortMode.None);
