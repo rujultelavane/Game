@@ -181,7 +181,7 @@ public class GameManagerScript : MonoBehaviour
             isGameOver = true;
             Debug.Log("SHIFT COMPLETE: Time is up!");
 
-            if (statusText != null)
+            if (timerText != null)
             {
                 timerText.text = "SHIFT COMPLETE! Time is up!";
             }
@@ -193,6 +193,15 @@ public class GameManagerScript : MonoBehaviour
         //get all plants currently in scene
         PlantScript[] allPlants = FindObjectsByType<PlantScript>(FindObjectsSortMode.None);
         int overgrownCount = 0;
+
+        Debug.Log("Total PlantScripts found: " + allPlants.Length + " | maxAllowed: " + maxAllowed);
+        foreach (PlantScript p in allPlants)
+        {
+            if (p != null)
+            {
+                Debug.Log(" - " + p.gameObject.name + " | scaleY: " + p.transform.localScale.y + " / maxHeight: " + p.maxHeight);
+            }
+        }
 
         foreach (PlantScript plant in allPlants)
         {

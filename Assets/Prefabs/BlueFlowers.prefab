@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4005792919205588408}
   - component: {fileID: 5239770078322571371}
   - component: {fileID: 2799740716385147855}
-  - component: {fileID: 2795531934266061980}
   m_Layer: 0
   m_Name: Flowers_02_LOD0
   m_TagString: Untagged
@@ -113,23 +112,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2, y: 0.36221355, z: 0.2}
   m_Center: {x: 0, y: 0.17206362, z: 0}
---- !u!114 &2795531934266061980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3474586469933685846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 092ff46b2256d449c84c5d1e76ccf2ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantScript
-  growthSpeed: 0.2
-  maxHeight: 2
-  swaySpeed: 0
-  swayAngle: 0
-  assignedTile: {fileID: 0}
 --- !u!1 &3899520030806763256
 GameObject:
   m_ObjectHideFlags: 0
@@ -142,6 +124,7 @@ GameObject:
   - component: {fileID: 4496930816834818447}
   - component: {fileID: 910793229800989028}
   - component: {fileID: 3199000241393557881}
+  - component: {fileID: 7888968880130783525}
   m_Layer: 0
   m_Name: BlueFlowers
   m_TagString: Untagged
@@ -202,7 +185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantScript
   growthSpeed: 0.58
-  maxHeight: 1.7
+  maxHeight: 5
   swaySpeed: 3.2
   swayAngle: 7
   assignedTile: {fileID: 0}
@@ -227,6 +210,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!95 &7888968880130783525
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3899520030806763256}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d8451f229886f41008b274ffccc741fb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7237717045736339869
 GameObject:
   m_ObjectHideFlags: 0

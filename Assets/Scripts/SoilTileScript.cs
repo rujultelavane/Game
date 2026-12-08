@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/*
+ * Handles tile-level planting filtered by layer and tag
+ * so clicks only plant seeds on valid soil tiles
+ */
 public class SoilTileScript : MonoBehaviour
 {
     public bool isOccupied = false;

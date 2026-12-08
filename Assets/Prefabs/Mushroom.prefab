@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4385080170327957909}
   - component: {fileID: 882770542445914717}
   - component: {fileID: -1638326066101173031}
+  - component: {fileID: -5440021387264694597}
   m_Layer: 0
   m_Name: Mushroom
   m_TagString: Untagged
@@ -71,10 +72,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantScript
   growthSpeed: 0.22
-  maxHeight: 2.5
+  maxHeight: 10
   swaySpeed: 1.2
   swayAngle: 2.5
   assignedTile: {fileID: 0}
+--- !u!95 &-5440021387264694597
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4385080170328260021}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d8451f229886f41008b274ffccc741fb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8373805728737738159
 GameObject:
   m_ObjectHideFlags: 0
