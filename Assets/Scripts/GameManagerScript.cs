@@ -5,6 +5,11 @@ using TMPro;
 using System.Collections.Generic;
 using System;
 
+/*
+ * Main game controller for the simulation. Manages shift countdown timer,
+ * selected seed type and prefab spawning, plant growth speed adjustments,
+ * overgrown plant trimming, and win/loss state tracking
+ */
 public class GameManagerScript : MonoBehaviour
 {
     public int maxAllowed = 3; //only 3 plants are allowed to be overgrown
@@ -32,7 +37,7 @@ public class GameManagerScript : MonoBehaviour
     private float remainingTime;
     public TextMeshProUGUI timerText;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /*Initializes UI controls, event listeners, and resets shift countdown timer*/
     void Start()
     {
         if (growthSpeedSlider != null)
@@ -57,6 +62,10 @@ public class GameManagerScript : MonoBehaviour
         remainingTime = shiftDuration;
         UpdateTimerUI();
     }
+
+    /*Remove all active plants that have reached or exceeded max height, 
+     * frees assigned soil tiles, and 
+     * resets overgrown count*/
     public void TrimOvergrownPlants()
     {
         if (isGameOver) return;
@@ -84,6 +93,7 @@ public class GameManagerScript : MonoBehaviour
         previousCount = -1;
     }
 
+    /*Refresh on-screen timer*/
     private void UpdateTimerUI()
     {
         if (timerText != null)
@@ -93,11 +103,14 @@ public class GameManagerScript : MonoBehaviour
         }
     }
 
+    /*Update currently selected seed type when dropdown value changes*/
     public void OnSeedDropdownChanged(int index)
     {
         selectedSeed = (SeedType)index;
     }
 
+    /*Clamp slider speed value, update speed readout, 
+     * and apply new growth speed multiplier to all active plants in scene*/
     public void OnGrowthSpeedChanged(float newValue)
     {
         float clampedSpeed = Mathf.Clamp(newValue, 0.2f, 3.0f);
@@ -112,6 +125,8 @@ public class GameManagerScript : MonoBehaviour
             }
         }
     }
+
+    /*Format and display current growth speed multiplier in UI*/
     private void UpdateGrowthSpeedLabel(float speedValue)
     {
         if (growthSpeedValueText != null)
@@ -120,6 +135,9 @@ public class GameManagerScript : MonoBehaviour
         }
     }
 
+    /*Instantiate selected seed prefab at target tile position, 
+     * mark tile as occupied, and 
+     * configure new plant's seed type and growth speed*/
     public void SpawnPlantAt(Vector3 position, GameObject fallbackPrefab, SoilTileScript tile)
     {
         if (isGameOver || tile == null || tile.isOccupied)
@@ -153,6 +171,7 @@ public class GameManagerScript : MonoBehaviour
         }
     }
 
+    /*Maps SeedType enum value to corresponding plant prefab*/
     private GameObject GetPrefabForSeed(SeedType seed)
     {
         switch (seed)
@@ -168,7 +187,11 @@ public class GameManagerScript : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
+    /*Decrease shift timer per frame, 
+     * check for shift completion, 
+     * count overgrown plants, 
+     * update status UI, 
+     * trigger game over if maxAllowed is reached*/
     void Update()
     {
         if (isGameOver) return; //stop running Update() if the game is over

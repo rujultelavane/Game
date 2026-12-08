@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class PlantScript : MonoBehaviour
 {
     /*
-     * Controls an individual plant's vertical growth, Animation-driven swaying, 
+     * Controls an individual plant's growth, Animation-driven swaying, 
      * and right click pruning.
      */
     public float growthSpeed = 0.2f;
