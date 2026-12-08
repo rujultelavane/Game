@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5847200927453905826}
   - component: {fileID: 3683096253130296230}
   - component: {fileID: 1420200041742341009}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SoilTile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -125,5 +125,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ede6115d143ad42d1aeb82d3578d6a65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoilTileScript
+  soilTileLayer:
+    serializedVersion: 2
+    m_Bits: 64
   isOccupied: 0
   plantPrefab: {fileID: 0}
+  gameManager: {fileID: 0}
